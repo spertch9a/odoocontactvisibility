@@ -1,6 +1,6 @@
 {
     'name': 'Contact Visibility Control',
-    'version': '18.0.1.0.0',
+    'version': '1.0.0',
     'category': 'Contacts',
     'summary': 'Control contact visibility based on user roles',
     'description': """
@@ -20,6 +20,10 @@
     """,
     'author': 'ARTIFICIUM',
     'website': 'https://www.artificium.dz',
+    'support': 'support@artificium.dz',
+    'price': 29.99,
+    'currency': 'EUR',
+    'images': ['static/description/banner.png'],
     'depends': [
         'base',
         'contacts',
@@ -36,5 +40,5 @@
     'installable': True,
     'application': False,
     'auto_install': False,
-    'license': 'LGPL-3',
+    'license': 'OPL-1',
 }

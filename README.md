@@ -1,7 +1,12 @@
 # Contact Visibility Control Module
 
+[![Odoo Version](https://img.shields.io/badge/Odoo-16%20%7C%2017%20%7C%2018-blue.svg)](https://www.odoo.com)
+[![License](https://img.shields.io/badge/License-OPL--1-red.svg)](https://www.odoo.com/documentation/16.0/legal/licenses.html)
+
 ## Overview
-This Odoo 18 module controls the visibility of contacts based on user roles, ensuring that users only see relevant contacts for their job function.
+This Odoo module controls the visibility of contacts based on user roles, ensuring that users only see relevant contacts for their job function.
+
+**Compatible with Odoo 16, 17, and 18.**
 
 ## Features
 
@@ -124,10 +129,10 @@ contact_visibility_control/
 
 ## Support
 
-For issues or questions, contact RMBTECH support.
+For issues or questions, contact ARTIFICIUM support at support@artificium.dz
 
 ## License
-LGPL-3
+OPL-1 (Odoo Proprietary License)
 
 ## Version
-18.0.1.0.0
+1.0.0 (Compatible with Odoo 16, 17, 18)
