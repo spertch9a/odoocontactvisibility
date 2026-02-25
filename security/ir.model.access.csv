@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_res_partner_sales,access_res_partner_sales,base.model_res_partner,group_sales_contact_visibility,1,1,1,0
+access_res_partner_purchase,access_res_partner_purchase,base.model_res_partner,group_purchase_contact_visibility,1,1,1,0
+access_res_partner_employee,access_res_partner_employee,base.model_res_partner,group_employee_contact_visibility,1,1,1,0
+access_res_partner_project_manager,access_res_partner_project_manager,base.model_res_partner,group_project_manager_contact_visibility,1,1,1,0
+access_res_partner_full,access_res_partner_full,base.model_res_partner,group_full_contact_access,1,1,1,1

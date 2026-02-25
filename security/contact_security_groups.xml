@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+        <!-- Contact Visibility Category -->
+        <record id="module_category_contact_visibility" model="ir.module.category">
+            <field name="name">Contact Visibility</field>
+            <field name="description">Control contact visibility based on user roles</field>
+            <field name="sequence">100</field>
+        </record>
+
+        <!-- Sales Contact Visibility Group -->
+        <record id="group_sales_contact_visibility" model="res.groups">
+            <field name="name">Sales Contact Visibility</field>
+            <field name="category_id" ref="module_category_contact_visibility"/>
+            <field name="comment">Users in this group can only see customer contacts</field>
+        </record>
+
+        <!-- Purchase Contact Visibility Group -->
+        <record id="group_purchase_contact_visibility" model="res.groups">
+            <field name="name">Purchase Contact Visibility</field>
+            <field name="category_id" ref="module_category_contact_visibility"/>
+            <field name="comment">Users in this group can only see vendor contacts</field>
+        </record>
+
+        <!-- Employee Contact Visibility Group -->
+        <record id="group_employee_contact_visibility" model="res.groups">
+            <field name="name">Employee Contact Visibility</field>
+            <field name="category_id" ref="module_category_contact_visibility"/>
+            <field name="comment">Users in this group can only see employee contacts (colleagues)</field>
+        </record>
+
+        <!-- Project Manager Contact Visibility Group -->
+        <record id="group_project_manager_contact_visibility" model="res.groups">
+            <field name="name">Project Manager Contact Visibility</field>
+            <field name="category_id" ref="module_category_contact_visibility"/>
+            <field name="comment">Project managers can only see project clients</field>
+        </record>
+
+        <!-- Full Contact Access Group (for administrators) -->
+        <record id="group_full_contact_access" model="res.groups">
+            <field name="name">Full Contact Access</field>
+            <field name="category_id" ref="module_category_contact_visibility"/>
+            <field name="comment">Users in this group can see all contacts</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_system'))]"/>
+        </record>
+
+    </data>
+</odoo>

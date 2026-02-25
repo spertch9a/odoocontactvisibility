@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Record Rule: Sales users can only see customers -->
+        <record id="contact_visibility_rule_sales" model="ir.rule">
+            <field name="name">Sales: See Only Customers</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="domain_force">[('customer_rank', '>', 0)]</field>
+            <field name="groups" eval="[(4, ref('group_sales_contact_visibility'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Record Rule: Purchase users can only see vendors -->
+        <record id="contact_visibility_rule_purchase" model="ir.rule">
+            <field name="name">Purchase: See Only Vendors</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="domain_force">[('supplier_rank', '>', 0)]</field>
+            <field name="groups" eval="[(4, ref('group_purchase_contact_visibility'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Record Rule: Employees can only see colleagues (employees) -->
+        <record id="contact_visibility_rule_employee" model="ir.rule">
+            <field name="name">Employee: See Only Colleagues</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="domain_force">[('employee_ids', '!=', False)]</field>
+            <field name="groups" eval="[(4, ref('group_employee_contact_visibility'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Record Rule: Project Managers can only see project clients -->
+        <record id="contact_visibility_rule_project_manager" model="ir.rule">
+            <field name="name">Project Manager: See Only Project Clients</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="domain_force">[('project_ids', '!=', False)]</field>
+            <field name="groups" eval="[(4, ref('group_project_manager_contact_visibility'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Record Rule: Full access for administrators -->
+        <record id="contact_visibility_rule_full_access" model="ir.rule">
+            <field name="name">Full Contact Access</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_full_contact_access'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+    </data>
+</odoo>
